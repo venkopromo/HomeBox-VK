@@ -1,4 +1,4 @@
-const CACHE_NAME = 'homebox-vk-v3';
+const CACHE_NAME = 'homebox-vk-v4';
 const ASSETS = [
   './',
   './index.html',
