@@ -16,10 +16,8 @@
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
   <rect x="12" y="12" width="488" height="488" rx="100" fill="none" stroke="rgba(16,185,129,0.24)" stroke-width="4"/>
-  <path d="M256 54 L424 128 L424 316 C424 374 348 430 256 462 C164 430 88 374 88 316 L88 128 Z"
-        fill="url(#boxGrad)" stroke="url(#accent)" stroke-width="18" stroke-linejoin="round"/>
-  <path d="M256 78 L402 142 L402 310 C402 358 336 406 256 436 C176 406 110 358 110 310 L110 142 Z"
-        fill="none" stroke="rgba(110,231,183,0.28)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M256 54 L424 128 L424 316 C424 374 348 430 256 462 C164 430 88 374 88 316 L88 128 Z" fill="url(#boxGrad)" stroke="url(#accent)" stroke-width="18" stroke-linejoin="round"/>
+  <path d="M256 78 L402 142 L402 310 C402 358 336 406 256 436 C176 406 110 358 110 310 L110 142 Z" fill="none" stroke="rgba(110,231,183,0.28)" stroke-width="3" stroke-linejoin="round"/>
   <polygon points="256,108 316,136 256,164 196,136" fill="none" stroke="url(#accent)" stroke-width="9" stroke-linejoin="round"/>
   <polyline points="196,136 196,174 256,202 316,174 316,136" fill="none" stroke="url(#accent)" stroke-width="9" stroke-linejoin="round"/>
   <line x1="256" y1="164" x2="256" y2="202" stroke="url(#accent)" stroke-width="9"/>
