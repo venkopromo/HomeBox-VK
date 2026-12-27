@@ -1,7 +1,7 @@
 {
   "name": "HomeBox VK — Инвентар и кашони",
   "short_name": "HomeBox VK",
-  "description": "Офлайн инвентар по кашони и стаи с импорт от текст, PDF или снимка.",
+  "description": "Офлайн инвентар по кашони и стаи с QR етикети, OCR импорт и проследяване на пренасянето.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -9,8 +9,6 @@
   "theme_color": "#0b0f17",
   "orientation": "portrait",
   "icons": [
-    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
-    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml" }
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
 }

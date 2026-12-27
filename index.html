@@ -9,87 +9,295 @@
   <meta name="apple-mobile-web-app-title" content="HomeBox VK" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
   <title>HomeBox VK — Инвентар и кашони</title>
   <style>
     :root {
-      --bg: #0b0f17; --card: #131a26; --card-2: #192233; --border: #253147;
-      --text: #f3f4f6; --muted: #9ca3af; --amber: #f59e0b; --amber-soft: rgba(245,158,11,0.14);
-      --green: #10b981; --red: #ef4444; --radius: 16px;
+      --bg: #0b0f17;
+      --card: #131a26;
+      --card-2: #192233;
+      --card-3: #1e293b;
+      --border: #253147;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --radius: 16px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 86px; }
-    header { position: sticky; top: 0; z-index: 20; background: rgba(11,15,23,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11, 15, 23, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand img { width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0; }
-    .brand h1 { margin: 0; font-size: 17px; }
-    .brand small { display: block; font-size: 10px; color: var(--muted); }
-    main { max-width: 700px; margin: 0 auto; padding: 14px; }
-    .tab { display: none; } .tab.active { display: block; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px; margin-bottom: 12px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .stat { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
-    .stat .label { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
-    .stat .val { font-size: 19px; font-weight: 700; color: var(--amber); }
-    h2 { margin: 0 0 10px; font-size: 16px; }
-    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .btn { background: var(--amber); color: #0b0f17; border: none; border-radius: 12px; padding: 10px 14px; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .brand img { width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0; }
+    .brand h1 { margin: 0; font-size: 18px; letter-spacing: 0.2px; }
+    .brand small { display: block; font-size: 11px; color: var(--muted); }
+
+    main { max-width: 720px; margin: 0 auto; padding: 12px 14px; }
+    .tab { display: none; }
+    .tab.active { display: block; }
+
+    /* Search */
+    .search-box {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--amber); }
+
+    /* Room Filter Chips */
+    .chips-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .chips-scroll::-webkit-scrollbar { display: none; }
+    .room-chip {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      min-width: 70px;
+      transition: all 0.15s ease;
+    }
+    .room-chip .rc-count { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .room-chip.active {
+      background: #1f2b3d;
+      border-color: var(--amber);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25);
+    }
+    .room-chip.active .rc-count { color: var(--amber); }
+
+    /* 4-column Stats Bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 10px;
+      margin-bottom: 14px;
+    }
+    .stat-cell { text-align: left; padding: 0 4px; }
+    .stat-cell .label { font-size: 10px; color: var(--muted); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stat-cell .val { font-size: 17px; font-weight: 800; color: var(--amber); }
+
+    /* Cards & Buttons */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      background: var(--amber);
+      color: #0b0f17;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
     .btn.secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
     .btn.danger { background: rgba(239,68,68,0.16); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
-    .btn.sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
+    .btn.sm { padding: 7px 10px; font-size: 12px; border-radius: 10px; }
     .btn.full { width: 100%; }
-    .item { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 8px; }
-    .item-title { font-weight: 700; font-size: 14px; }
-    .item-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
-    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--amber-soft); color: var(--amber); }
-    .search-box { width: 100%; background: var(--card-2); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; font-size: 14px; margin-bottom: 12px; }
-    nav.bottom { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: rgba(15,21,32,0.97); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px 12px; }
-    nav.bottom button { background: none; border: none; color: var(--muted); font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px 8px; border-radius: 10px; }
-    nav.bottom button.active { color: var(--amber); font-weight: 700; }
-    nav.bottom .ico { font-size: 19px; }
-    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
-    input, select, textarea { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 14px; font-family: inherit; }
-    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 50; display: none; align-items: center; justify-content: center; padding: 16px; }
-    .modal-bg.open { display: flex; }
-    .modal { background: var(--card); border: 1px solid var(--border); border-radius: 18px; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; padding: 18px; }
-    .credit-row { width: 100%; background: none; border: none; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; padding: 14px 4px 2px; margin-top: 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-    .credit-row:hover { color: var(--amber); }
-    .empty { text-align: center; color: var(--muted); padding: 20px 10px; font-size: 13px; }
-    .preview-thumb { width: 100%; max-height: 180px; object-fit: contain; border-radius: 10px; border: 1px solid var(--border); background: #000; margin-top: 8px; }
-    .status-note { font-size: 12px; color: var(--amber); margin-top: 8px; min-height: 18px; }
-    .item-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+
+    /* Box Header */
+    .box-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .box-title { font-size: 17px; font-weight: 800; margin: 0 0 6px; }
+    .box-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .pill-warn {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 8px;
+      padding: 2px 7px;
+      font-size: 11px; font-weight: 700;
+    }
+    .box-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+    .tool-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .tool-btn:hover { border-color: var(--amber); }
+
+    /* Progress Bar */
+    .progress-wrap { margin-bottom: 12px; }
+    .progress-labels { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+    .progress-labels strong { color: var(--green); }
+    .progress-track { width: 100%; height: 7px; background: var(--card-3); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #059669, #10b981); border-radius: 999px; transition: width 0.25s ease; }
+
+    /* Checklist Items */
+    .item-list { display: flex; flex-direction: column; gap: 8px; }
     .inv-row {
-      display: flex; align-items: center; gap: 10px;
-      background: var(--bg); border: 1px solid var(--border);
-      border-radius: 11px; padding: 8px 10px;
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 4px 2px;
     }
-    .inv-row.done { opacity: 0.6; border-color: rgba(16,185,129,0.35); }
     .inv-num {
-      min-width: 26px; height: 26px; border-radius: 8px;
-      background: var(--amber-soft); color: var(--amber);
-      font-weight: 800; font-size: 12px;
+      min-width: 24px; height: 24px; border-radius: 999px;
+      background: var(--card-3); color: var(--muted);
+      font-weight: 700; font-size: 11px;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      margin-top: 1px;
     }
+    .inv-check-wrap { flex-shrink: 0; margin-top: 2px; }
     .inv-check {
-      width: 20px; height: 20px; accent-color: var(--green);
-      cursor: pointer; flex-shrink: 0; margin: 0;
+      appearance: none; -webkit-appearance: none;
+      width: 20px; height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid #4b5563;
+      background: transparent;
+      cursor: pointer;
+      display: grid; place-content: center;
+      margin: 0;
     }
-    .inv-body { flex: 1; min-width: 0; }
-    .inv-name { font-size: 13px; font-weight: 600; word-break: break-word; }
-    .inv-row.done .inv-name { text-decoration: line-through; color: var(--muted); }
+    .inv-check:checked {
+      background: var(--green);
+      border-color: var(--green);
+    }
+    .inv-check:checked::after {
+      content: '✓';
+      color: #052e16;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .inv-content { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .inv-name { font-size: 13.5px; color: var(--text); font-weight: 500; word-break: break-word; }
+    .inv-row.done .inv-name { color: #9ca3af; }
     .inv-qty {
-      font-size: 11px; font-weight: 700; color: #f59e0b;
-      background: rgba(245,158,11,0.14); padding: 2px 7px; border-radius: 999px; flex-shrink: 0;
+      font-size: 11px; font-weight: 700; color: #fbbf24;
+      background: rgba(245, 158, 11, 0.16);
+      border-radius: 6px;
+      padding: 1px 6px;
+    }
+    .inv-tag {
+      font-size: 11px; color: #cbd5e1;
+      background: var(--card-3);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 1px 8px;
+      display: inline-flex; align-items: center; gap: 3px;
+    }
+    .inv-tag.expensive {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #fbbf24;
     }
     .inv-del {
-      background: none; border: none; color: #fca5a5;
-      font-size: 15px; cursor: pointer; padding: 2px 6px; flex-shrink: 0;
+      background: none; border: none; color: #64748b;
+      font-size: 16px; cursor: pointer; padding: 0 4px; flex-shrink: 0;
     }
-    .parsed-preview {
-      margin-top: 10px; background: var(--bg); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px; max-height: 240px; overflow-y: auto;
+    .inv-del:hover { color: #fca5a5; }
+
+    /* Box Footer Actions */
+    .box-footer {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
     }
-    .box-head-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .foot-btn {
+      background: var(--card-2); border: 1px solid var(--border);
+      color: var(--text); border-radius: 10px;
+      padding: 8px 6px; font-size: 11px; font-weight: 600;
+      cursor: pointer; text-align: center;
+      display: flex; align-items: center; justify-content: center; gap: 4px;
+    }
+
+    /* Bottom Navigation (4 tabs matching mockup) */
+    nav.bottom {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: rgba(15, 21, 32, 0.98);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 8px 4px 12px;
+    }
+    nav.bottom button {
+      background: none; border: none; color: var(--muted);
+      font-size: 10.5px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      cursor: pointer; padding: 4px 2px;
+    }
+    nav.bottom button.active { color: var(--amber); font-weight: 700; }
+    nav.bottom .ico { font-size: 20px; }
+
+    /* Forms & Modals */
+    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+    input, select, textarea {
+      width: 100%; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; font-size: 14px; font-family: inherit;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.76);
+      z-index: 50; display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; width: 100%; max-width: 480px;
+      max-height: 90vh; overflow-y: auto; padding: 18px;
+    }
+    .preview-thumb { width: 100%; max-height: 180px; object-fit: contain; border-radius: 10px; border: 1px solid var(--border); background: #000; margin-top: 8px; }
+    .status-note { font-size: 12px; color: var(--amber); margin-top: 8px; min-height: 18px; }
+    .parsed-preview { margin-top: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px; max-height: 220px; overflow-y: auto; }
+    .empty { text-align: center; color: var(--muted); padding: 24px 10px; font-size: 13px; }
+    .qr-box { background: #fff; padding: 16px; border-radius: 14px; display: inline-block; margin: 10px auto; text-align: center; color: #000; }
+    .qr-box img { width: 190px; height: 190px; display: block; }
+    .credit-row { width: 100%; background: none; border: none; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; padding: 14px 4px 2px; margin-top: 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+
+    /* Print QR label styles */
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea { position: fixed; inset: 0; background: #fff; color: #000; padding: 24px; display: block !important; }
+    }
   </style>
 </head>
 <body>
@@ -113,31 +321,34 @@
       <button class="btn sm" id="bannerInstallBtn">Инсталирай</button>
     </div>
 
-    <!-- BOXES / SEARCH -->
+    <!-- TAB 1: BOXES -->
     <section id="tab-boxes" class="tab active">
       <input id="searchInput" class="search-box" placeholder="🔍 Търси предмет, кашон или стая..." oninput="renderBoxes()" />
-      <div class="grid-2" style="margin-bottom:12px;">
-        <div class="stat"><div class="label">Кашони / кутии</div><div class="val" id="statBoxes">0</div></div>
-        <div class="stat"><div class="label">Общо предмети</div><div class="val" id="statItems">0</div></div>
+      <div id="roomChips" class="chips-scroll"></div>
+      <div class="stats-bar">
+        <div class="stat-cell"><div class="label">Кашони / кутии</div><div class="val" id="statBoxes">0</div></div>
+        <div class="stat-cell"><div class="label">Общо предмети</div><div class="val" id="statItems">0</div></div>
+        <div class="stat-cell"><div class="label">Тегло</div><div class="val" id="statWeight">0 кг</div></div>
+        <div class="stat-cell"><div class="label">Пренесени</div><div class="val" id="statProgress">0%</div></div>
       </div>
       <div id="boxesList"></div>
     </section>
 
-    <!-- IMPORT FROM TEXT / PDF / PHOTO -->
+    <!-- TAB 2: IMPORT (OCR / PDF / TEXT) -->
     <section id="tab-import" class="tab">
       <div class="card">
-        <h2>📥 Импорт от снимка, PDF или текст</h2>
-        <p class="item-meta" style="margin-top:0;">
-          Качи файл (текстов <strong>.pdf</strong>, <strong>.txt/.csv</strong> или <strong>снимка</strong> на списък) или постави текста директно. Приложението го разпределя в номериран списък с отметки.
+        <h2 style="margin:0 0 8px;font-size:16px;">📥 Импорт от снимка, PDF или текст</h2>
+        <p style="font-size:12px;color:var(--muted);margin:0 0 10px;">
+          Качи текстов <strong>.pdf</strong>, <strong>.txt/.csv</strong> или <strong>снимка</strong> на опис. Приложението го разпределя автоматично в номериран списък с отметки.
         </p>
 
         <label>1. Избери файл (снимка, PDF или TXT)</label>
         <input id="importSourceFile" type="file" accept="image/*,.pdf,.txt,.csv" onchange="handleImportFile(event)" />
-        <img id="imgPreview" class="preview-thumb" style="display:none;" alt="Преглед на снимка" />
+        <img id="imgPreview" class="preview-thumb" style="display:none;" alt="Преглед" />
         <div id="importStatus" class="status-note"></div>
 
-        <label>2. Разпознат или поставен текст (по 1 предмет на ред или номериран списък)</label>
-        <textarea id="importText" rows="7" oninput="refreshParsePreview()" placeholder="Например:&#10;КАШОН № 8&#10;1 Сач със стойка&#10;2 2 катинара за колело + поставка за телефон x2&#10;3 Зарядно за акумулатор"></textarea>
+        <label>2. Разпознат или поставен текст</label>
+        <textarea id="importText" rows="7" oninput="refreshParsePreview()" placeholder="КАШОН № 8&#10;1 Сач със стойка&#10;2 2 катинара за колело + поставка за телефон x2&#10;3 Зарядно за акумулатор"></textarea>
         <div id="parsedPreviewWrap" class="parsed-preview" style="display:none;"></div>
 
         <div class="grid-2" style="margin-top:10px;">
@@ -146,34 +357,46 @@
             <select id="importTargetBox"></select>
           </div>
           <div>
-            <label style="margin-top:0;">Или нов кашон (име)</label>
-            <input id="importNewBoxName" placeholder="напр. Кашон #8" />
+            <label style="margin-top:0;">Или нов кашон</label>
+            <input id="importNewBoxName" placeholder="напр. Кашон 8" />
           </div>
         </div>
 
         <div style="display:flex;gap:8px;margin-top:14px;">
-          <button class="btn full" onclick="commitImportedItems()">Добави номерирания списък</button>
-          <button class="btn secondary" onclick="refreshParsePreview()">Преглед</button>
+          <button class="btn full" onclick="commitImportedItems()">Добави в кашона</button>
           <button class="btn secondary" onclick="clearImportForm()">Изчисти</button>
         </div>
       </div>
     </section>
 
-    <!-- SETTINGS -->
+    <!-- TAB 3: QR SCANNER -->
+    <section id="tab-qr" class="tab">
+      <div class="card" style="text-align:center;">
+        <h2 style="margin:0 0 8px;font-size:16px;">🔍 QR Скенер на кашони</h2>
+        <p style="font-size:12px;color:var(--muted);margin:0 0 14px;">
+          Въведи кода на кашона (напр. <strong>Кашон 8</strong> или ID) или сканирай с камерата на телефона.
+        </p>
+        <input id="qrManualInput" class="search-box" placeholder="Напиши име или код на кашон..." oninput="searchByQR(this.value)" />
+        <div id="qrScanResults" style="text-align:left;margin-top:10px;"></div>
+        <button class="btn full" style="margin-top:10px;" onclick="startCameraHint()">📷 Отвори камера за QR</button>
+      </div>
+    </section>
+
+    <!-- TAB 4: SETTINGS -->
     <section id="tab-settings" class="tab">
       <div class="card">
-        <h2>Приложение и данни</h2>
+        <h2 style="margin:0 0 10px;font-size:16px;">Приложение и данни</h2>
         <div style="display:flex;flex-direction:column;gap:8px;">
           <button class="btn full" id="settingsInstallBtn">Инсталирай приложението</button>
           <button class="btn secondary full" onclick="exportJSON()">Експорт на JSON бекъп</button>
           <button class="btn secondary full" onclick="exportCSV()">Експорт на CSV списък</button>
           <button class="btn secondary full" onclick="document.getElementById('backupFile').click()">Импорт на JSON бекъп</button>
           <input type="file" id="backupFile" accept=".json" style="display:none;" onchange="importJSON(event)" />
-          <button class="btn danger full" onclick="resetData()">Изчисти всички данни</button>
+          <button class="btn danger full" onclick="resetData()">Върни примерните данни</button>
         </div>
-        <button class="credit-row" onclick="openAboutModal()" aria-label="За автора и приложението">
-          <span>Built by Venko · Offline-first PWA</span>
-          <span>v1.1 ▸</span>
+        <button class="credit-row" onclick="openAboutModal()">
+          <span>Built by Venko · HomeBox VK</span>
+          <span>v2.0 ▸</span>
         </button>
       </div>
     </section>
@@ -181,40 +404,97 @@
 
   <nav class="bottom">
     <button class="active" data-tab="boxes" onclick="switchTab('boxes')"><span class="ico">📦</span>Кашони</button>
-    <button data-tab="import" onclick="switchTab('import')"><span class="ico">📷</span>Импорт</button>
+    <button data-tab="import" onclick="switchTab('import')"><span class="ico">📷</span>Импорт (OCR)</button>
+    <button data-tab="qr" onclick="switchTab('qr')"><span class="ico">🔍</span>QR Скенер</button>
     <button data-tab="settings" onclick="switchTab('settings')"><span class="ico">⚙️</span>Настройки</button>
   </nav>
 
   <div id="modalBg" class="modal-bg" onclick="if(event.target===this) closeModal()">
     <div class="modal" id="modalContent"></div>
   </div>
+  <div id="printArea" style="display:none;"></div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
 
   <script>
-    const STORAGE_KEY = 'homebox_vk_data_v1';
+    const STORAGE_KEY = 'homebox_vk_v2_data';
+    let activeRoom = 'Всички';
+    let deferredPrompt = null;
 
+    const ROOM_ICONS = {
+      'Всички': '🏷️',
+      'Спалня': '🛏️',
+      'Кухня': '🍳',
+      'Гараж': '🚗',
+      'Мазе': '📦',
+      'Дрешник': '👕',
+      'Баня': '🚿'
+    };
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
     function todayISO() { return new Date().toISOString().slice(0, 10); }
-    function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 
     function normalizeItemObj(it) {
-      if (typeof it === 'string') return { name: it, qty: 1, done: false };
-      return { name: it.name || '', qty: Number(it.qty) || 1, done: Boolean(it.done) };
+      if (typeof it === 'string') return { name: it, qty: 1, done: false, tag: '' };
+      return {
+        name: it.name || '',
+        qty: Number(it.qty) || 1,
+        done: Boolean(it.done),
+        tag: it.tag || ''
+      };
     }
 
     function defaultData() {
       return {
         boxes: [
           {
-            id: 'b-1',
-            name: 'Кашон #1',
-            room: 'Спалня',
-            notes: 'Зимни дрехи и одеяла',
+            id: 'box-8',
+            name: 'Кашон 8',
+            room: 'Спалня · Гараж',
+            fragile: true,
+            weight: 16.5,
+            size: 'L',
+            notes: '',
             items: [
-              { name: 'Зимни якета', qty: 2, done: false },
-              { name: 'Вълнени пуловери', qty: 3, done: false },
-              { name: 'Одеяло', qty: 1, done: false }
+              { name: 'Сач със стойка', qty: 1, done: true, tag: 'Кухня' },
+              { name: '2 катинара за колело + поставка за телефон', qty: 2, done: true, tag: 'Инструменти' },
+              { name: 'Зарядно за акумулатор', qty: 1, done: false, tag: 'Авто' },
+              { name: 'Помпа за колело', qty: 1, done: true, tag: 'Спорт' },
+              { name: 'Балон и помпа за балон', qty: 3, done: false, tag: '' },
+              { name: 'Накрайник за обектив', qty: 1, done: false, tag: 'Скъпо' },
+              { name: 'Хартия за принтер', qty: 1, done: false, tag: '' },
+              { name: 'Табла и шах', qty: 1, done: false, tag: '' },
+              { name: 'Тетрадки', qty: 1, done: true, tag: '' },
+              { name: 'Преса за коса', qty: 1, done: false, tag: '' }
+            ]
+          },
+          {
+            id: 'box-1',
+            name: 'Кашон 1',
+            room: 'Спалня',
+            fragile: false,
+            weight: 11.0,
+            size: 'M',
+            notes: 'Зимни дрехи',
+            items: [
+              { name: 'Зимни якета', qty: 2, done: true, tag: 'Спалня' },
+              { name: 'Одеяло', qty: 1, done: true, tag: 'Спалня' }
+            ]
+          },
+          {
+            id: 'box-2',
+            name: 'Кашон 2',
+            room: 'Кухня',
+            fragile: true,
+            weight: 9.5,
+            size: 'M',
+            notes: 'Чупливи съдове',
+            items: [
+              { name: 'Чаши за кафе', qty: 6, done: true, tag: 'Кухня' },
+              { name: 'Чинии', qty: 4, done: false, tag: 'Кухня' }
             ]
           }
         ]
@@ -234,146 +514,135 @@
     }
 
     let state = loadData();
-    let deferredPrompt = null;
 
     function switchTab(name) {
       document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
       document.getElementById('tab-' + name).classList.add('active');
       document.querySelectorAll('nav.bottom button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
       if (name === 'import') renderImportBoxSelect();
+      if (name === 'boxes') renderBoxes();
+    }
+
+    function getAllRooms() {
+      const counts = { 'Всички': state.boxes.length };
+      state.boxes.forEach(b => {
+        const rooms = String(b.room || 'Други').split(/[·,]/).map(s => s.trim()).filter(Boolean);
+        rooms.forEach(r => { counts[r] = (counts[r] || 0) + 1; });
+      });
+      return counts;
+    }
+
+    function renderRoomChips() {
+      const counts = getAllRooms();
+      const wrap = document.getElementById('roomChips');
+      wrap.innerHTML = Object.keys(counts).map(r => {
+        const ico = ROOM_ICONS[r] || '📁';
+        const isActive = activeRoom === r;
+        return `<button class="room-chip ${isActive ? 'active' : ''}" onclick="setRoomFilter('${escapeHtml(r)}')">
+          <span>${ico} ${escapeHtml(r)}</span>
+          <span class="rc-count">(${counts[r]})</span>
+        </button>`;
+      }).join('');
+    }
+
+    function setRoomFilter(room) {
+      activeRoom = room;
       renderBoxes();
     }
 
     function renderStats() {
-      const totalItems = state.boxes.reduce((a, b) => a + (b.items ? b.items.reduce((s, it) => s + (normalizeItemObj(it).qty || 1), 0) : 0), 0);
+      let totalItems = 0;
+      let totalDone = 0;
+      let totalWeight = 0;
+      state.boxes.forEach(b => {
+        totalWeight += Number(b.weight) || 0;
+        (b.items || []).map(normalizeItemObj).forEach(it => {
+          totalItems += it.qty || 1;
+          if (it.done) totalDone += it.qty || 1;
+        });
+      });
+      const pct = totalItems ? Math.round((totalDone / totalItems) * 100) : 0;
       document.getElementById('statBoxes').textContent = state.boxes.length;
       document.getElementById('statItems').textContent = totalItems;
-    }
-
-    function renderImportBoxSelect() {
-      const sel = document.getElementById('importTargetBox');
-      sel.innerHTML = state.boxes.map(b => `<option value="${b.id}">${escapeHtml(b.name)} (${escapeHtml(b.room || 'Без стая')})</option>`).join('');
-    }
-
-    // Smart parser tailored for both clean lines and glued PDF/OCR text like "КА ШОН № 8 ... 1 С ач ... 2 2 катинара ... 3 З арядно"
-    function smartParseLines(raw) {
-      let text = String(raw || '');
-
-      // Join split Cyrillic single-letter spacing produced by some PDF generators (e.g. "С ач" -> "Сач", "Т абела" -> "Табела")
-      text = text
-        .replace(/КА\s+ШОН/gi, 'КАШОН')
-        .replace(/О\s+ПИС/gi, 'ОПИС')
-        .replace(/С\s*Ъ\s*Д\s*Ъ\s*Р\s*Ж\s*А\s*Н\s*И\s*Е\s*Т\s*О/gi, 'СЪДЪРЖАНИЕТО')
-        .replace(/Н\s*А\s*Л\s*И\s*Ч\s*Н\s*О/gi, 'НАЛИЧНО')
-        .replace(/С\s*Т\s*Р\s*А\s*Н\s*И\s*Ц\s*А/gi, 'СТРАНИЦА');
-
-      let detectedBox = '';
-      const boxMatch = text.match(/КАШОН\s*(?:№|#)?\s*(\d+)/i);
-      if (boxMatch) detectedBox = 'Кашон ' + boxMatch[1];
-
-      // Strip common header/footer blocks
-      text = text
-        .replace(/^.*?НАЛИЧНО\s*/i, '')
-        .replace(/ОПИС\s+НА\s+СЪДЪРЖАНИЕТО.*?(?=\b1\s+)/i, '')
-        .replace(/ОПИС\s+НА\s+ИМУЩЕСТВО.*$/i, '')
-        .replace(/СТРАНИЦА\s*\d+.*$/i, '')
-        .trim();
-
-      // Fix single uppercase letter + space + lowercase Cyrillic letter (OCR/PDF artifact: "П реса" -> "Преса")
-      text = text.replace(/([А-Я])\s+([а-я]{2,})/g, '$1$2');
-
-      // Split strictly on numbered items 1..200 even if glued on one line
-      const hasNumbered = /(?:^|\s)\d{1,3}\s+(?=[А-Яа-яA-Za-z0-9])/.test(text);
-      let rawChunks = [];
-      if (hasNumbered) {
-        const marked = text.replace(/(?:^|[\s.;])(\d{1,3})\s+(?=[А-Яа-яA-Za-z0-9])/g, '\n@@$1@@ ');
-        rawChunks = marked.split('\n').map(s => s.trim()).filter(s => s.startsWith('@@'));
-      } else {
-        rawChunks = text.split(/\r?\n|;/).map(s => s.trim()).filter(Boolean);
-      }
-
-      const items = [];
-      for (let c of rawChunks) {
-        c = c.replace(/^@@\d{1,3}@@\s*/, '').replace(/^\d{1,3}[.)\s-]+/, '').trim();
-        if (!c || c.length < 2) continue;
-        if (/^(КАШОН\s*\d+|СТРАНИЦА\s*\d+)$/i.test(c)) continue;
-
-        // Clean stray spaces inside brackets e.g. "( на Е ми )" -> "(на Еми)"
-        c = c.replace(/\(\s+/g, '(').replace(/\s+\)/g, ')');
-
-        let qty = 1;
-        const qMatch = c.match(/(?:[x×*]|бр\.?|pcs)\s*(\d+)$/i) || c.match(/\s+(?:x|×)\s*(\d+)$/i);
-        if (qMatch) {
-          qty = Math.max(1, Number(qMatch[1]) || 1);
-          c = c.replace(qMatch[0], '').trim();
-        }
-        items.push({ name: c, qty, done: false });
-      }
-      return { detectedBox, items };
-    }
-
-    function refreshParsePreview() {
-      const raw = document.getElementById('importText').value;
-      const wrap = document.getElementById('parsedPreviewWrap');
-      if (!raw.trim()) { wrap.style.display = 'none'; return; }
-      const { detectedBox, items } = smartParseLines(raw);
-      const boxInput = document.getElementById('importNewBoxName');
-      if (detectedBox && boxInput && !boxInput.value.trim()) {
-        boxInput.value = detectedBox;
-      }
-      if (!items.length) { wrap.style.display = 'none'; return; }
-      wrap.style.display = 'block';
-      wrap.innerHTML = `<div class="item-meta" style="margin-bottom:6px;">Разпознати артикули: <strong>${items.length}</strong>${detectedBox ? ' · Засечен: <strong>' + escapeHtml(detectedBox) + '</strong>' : ''}</div>` +
-        items.map((it, i) => `
-          <div class="inv-row" style="padding:6px 8px;">
-            <span class="inv-num">${i + 1}</span>
-            <span class="inv-name">${escapeHtml(it.name)}</span>
-            <span class="inv-qty">×${it.qty}</span>
-          </div>
-        `).join('');
+      document.getElementById('statWeight').textContent = `~${Math.round(totalWeight)} кг`;
+      document.getElementById('statProgress').textContent = `${pct}%`;
     }
 
     function renderBoxes() {
+      renderRoomChips();
       renderStats();
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
       const filtered = state.boxes.filter(b => {
+        const roomOk = activeRoom === 'Всички' || String(b.room || '').toLowerCase().includes(activeRoom.toLowerCase());
+        if (!roomOk) return false;
         if (!q) return true;
         const items = (b.items || []).map(normalizeItemObj);
         return (b.name || '').toLowerCase().includes(q)
           || (b.room || '').toLowerCase().includes(q)
           || (b.notes || '').toLowerCase().includes(q)
-          || items.some(it => it.name.toLowerCase().includes(q));
+          || items.some(it => it.name.toLowerCase().includes(q) || (it.tag || '').toLowerCase().includes(q));
       });
 
       document.getElementById('boxesList').innerHTML = filtered.length
         ? filtered.map(b => {
             const items = (b.items || []).map(normalizeItemObj);
-            const totalQty = items.reduce((s, x) => s + (x.qty || 1), 0);
+            const doneCount = items.filter(x => x.done).length;
+            const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
             return `
-              <div class="card" style="padding:13px;">
-                <div class="row">
+              <div class="card">
+                <div class="box-top">
                   <div>
-                    <div class="item-title">${escapeHtml(b.name)}</div>
-                    <div class="item-meta">📍 ${escapeHtml(b.room || 'Непосочена стая')}${b.notes ? ' · ' + escapeHtml(b.notes) : ''}</div>
+                    <div class="box-title">${escapeHtml(b.name)}</div>
+                    <div class="box-meta-row">
+                      <span>📍 ${escapeHtml(b.room || 'Без стая')}</span>
+                      ${b.fragile ? `<span class="pill-warn">⚠️ Чупливо!</span>` : ''}
+                      ${b.weight ? `<span>⚖️ ${escapeHtml(b.weight)} кг</span>` : ''}
+                      ${b.size ? `<span>📦 Размер: ${escapeHtml(b.size)}</span>` : ''}
+                    </div>
                   </div>
-                  <div class="box-head-actions">
-                    <span class="badge">${totalQty} бр.</span>
-                    <button class="btn sm secondary" onclick="openBoxModal('${b.id}')">✎</button>
-                    <button class="btn sm danger" onclick="deleteBox('${b.id}')">✕</button>
+                  <div style="display:flex;gap:6px;">
+                    <button class="btn sm secondary" onclick="openBoxModal('${b.id}')" title="Редактирай">✎</button>
+                    <button class="btn sm danger" onclick="deleteBox('${b.id}')" title="Изтрий">✕</button>
                   </div>
                 </div>
+
+                <div class="box-tools">
+                  <button class="tool-btn" onclick="openQRModal('${b.id}')">🏁 QR Код / Етикет</button>
+                  <button class="tool-btn" onclick="alert('Добавяне на снимка към ${escapeHtml(b.name)} — в следваща версия с IndexedDB')">📷 Снимки</button>
+                  <button class="tool-btn" onclick="exportSingleBoxText('${b.id}')" title="Сподели">📤</button>
+                </div>
+
+                <div class="progress-wrap">
+                  <div class="progress-labels">
+                    <span>Опаковани / Проверени: ${doneCount} от ${items.length} артикула</span>
+                    <strong>${pct}%</strong>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width:${pct}%"></div>
+                  </div>
+                </div>
+
                 <div class="item-list">
                   ${items.map((it, idx) => `
                     <div class="inv-row ${it.done ? 'done' : ''}">
                       <span class="inv-num">${idx + 1}</span>
-                      <input type="checkbox" class="inv-check" ${it.done ? 'checked' : ''} onchange="toggleItemDone('${b.id}',${idx})" />
-                      <div class="inv-body">
-                        <div class="inv-name">${escapeHtml(it.name)}</div>
+                      <div class="inv-check-wrap">
+                        <input type="checkbox" class="inv-check" ${it.done ? 'checked' : ''} onchange="toggleItemDone('${b.id}', ${idx})" />
                       </div>
-                      <span class="inv-qty">×${it.qty}</span>
-                      <button class="inv-del" onclick="removeItem('${b.id}',${idx})" title="Изтрий">×</button>
+                      <div class="inv-content">
+                        <span class="inv-name">${escapeHtml(it.name)}</span>
+                        ${it.qty > 1 ? `<span class="inv-qty">×${it.qty}</span>` : ''}
+                        ${it.tag ? `<span class="inv-tag ${it.tag.toLowerCase().includes('скъп') ? 'expensive' : ''}">${it.tag.toLowerCase().includes('скъп') ? '⚠️ ' : '🏷️ '}${escapeHtml(it.tag)}</span>` : ''}
+                      </div>
+                      <button class="inv-del" onclick="removeItem('${b.id}', ${idx})" title="Изтрий">×</button>
                     </div>
                   `).join('')}
+                </div>
+
+                <div class="box-footer">
+                  <button class="foot-btn" onclick="openQRModal('${b.id}')">🖨️ Принтирай QR</button>
+                  <button class="foot-btn" onclick="openAddItemModal('${b.id}')">➕ Добави артикул</button>
+                  <button class="foot-btn" onclick="window.print()">📄 Експорт PDF</button>
                 </div>
               </div>
             `;
@@ -390,17 +659,74 @@
       saveData(); renderBoxes();
     }
 
-    function openModal(html) { document.getElementById('modalContent').innerHTML = html; document.getElementById('modalBg').classList.add('open'); }
+    function removeItem(boxId, idx) {
+      const b = state.boxes.find(x => x.id === boxId);
+      if (!b) return;
+      b.items.splice(idx, 1);
+      saveData(); renderBoxes();
+    }
+
+    function deleteBox(id) {
+      if (!confirm('Да изтрия ли този кашон?')) return;
+      state.boxes = state.boxes.filter(x => x.id !== id);
+      saveData(); renderBoxes();
+    }
+
+    function openModal(html) {
+      document.getElementById('modalContent').innerHTML = html;
+      document.getElementById('modalBg').classList.add('open');
+    }
     function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
 
-    function openBoxModal(editId) {
-      const b = editId ? state.boxes.find(x => x.id === editId) : { name: '', room: '', notes: '', items: [] };
+    function openAddItemModal(boxId) {
       openModal(`
-        <h2>${editId ? 'Редакция на кашон' : 'Нов кашон'}</h2>
-        <label>Име / номер на кашона</label><input id="bName" value="${escapeHtml(b.name)}" placeholder="напр. Кашон #8" />
-        <label>Стая / място</label><input id="bRoom" value="${escapeHtml(b.room)}" placeholder="напр. Гараж, Кухня, Спалня" />
-        <label>Бележки</label><input id="bNotes" value="${escapeHtml(b.notes)}" placeholder="Чупливо, сезонно..." />
-        <label>Предмети (по 1 на ред)</label><textarea id="bItems" rows="6">${escapeHtml((b.items || []).map(it => { const o = normalizeItemObj(it); return o.qty > 1 ? o.name + ' x' + o.qty : o.name; }).join('\n'))}</textarea>
+        <h2 style="margin:0 0 10px;">Добави артикул</h2>
+        <label>Име на предмета</label><input id="niName" placeholder="напр. Зимни ръкавици" />
+        <div class="grid-2">
+          <div><label>Брой</label><input id="niQty" type="number" min="1" value="1" /></div>
+          <div><label>Етикет (таг)</label><input id="niTag" placeholder="Авто, Кухня, Скъпо..." /></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:14px;">
+          <button class="btn full" onclick="saveNewItem('${boxId}')">Добави</button>
+          <button class="btn secondary" onclick="closeModal()">Отказ</button>
+        </div>
+      `);
+    }
+
+    function saveNewItem(boxId) {
+      const name = document.getElementById('niName').value.trim();
+      if (!name) return alert('Въведи име на артикула.');
+      const qty = Math.max(1, Number(document.getElementById('niQty').value) || 1);
+      const tag = document.getElementById('niTag').value.trim();
+      const b = state.boxes.find(x => x.id === boxId);
+      if (!b) return;
+      b.items = (b.items || []).map(normalizeItemObj);
+      b.items.push({ name, qty, done: false, tag });
+      saveData(); closeModal(); renderBoxes();
+    }
+
+    function openBoxModal(editId) {
+      const b = editId ? state.boxes.find(x => x.id === editId) : { name: '', room: 'Спалня', fragile: false, weight: '', size: 'M', notes: '', items: [] };
+      openModal(`
+        <h2 style="margin:0 0 10px;">${editId ? 'Редакция на кашон' : 'Нов кашон'}</h2>
+        <label>Име / номер на кашона</label><input id="bName" value="${escapeHtml(b.name)}" placeholder="напр. Кашон 9" />
+        <label>Стая (може с · за няколко)</label><input id="bRoom" value="${escapeHtml(b.room)}" placeholder="Спалня · Гараж" />
+        <div class="grid-2">
+          <div><label>Тегло (кг)</label><input id="bWeight" type="number" step="0.5" value="${escapeHtml(b.weight)}" placeholder="12.5" /></div>
+          <div><label>Размер</label>
+            <select id="bSize">
+              <option value="S" ${b.size==='S'?'selected':''}>S (Малък)</option>
+              <option value="M" ${b.size==='M'?'selected':''}>M (Среден)</option>
+              <option value="L" ${b.size==='L'?'selected':''}>L (Голям)</option>
+              <option value="XL" ${b.size==='XL'?'selected':''}>XL (Много голям)</option>
+            </select>
+          </div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--text);">
+          <input id="bFragile" type="checkbox" style="width:18px;height:18px;" ${b.fragile?'checked':''} /> ⚠️ Чупливо съдържание
+        </label>
+        <label>Предмети (по 1 на ред)</label>
+        <textarea id="bItems" rows="5">${escapeHtml((b.items || []).map(it => { const o = normalizeItemObj(it); return o.qty > 1 ? o.name + ' x' + o.qty : o.name; }).join('\n'))}</textarea>
         <div style="display:flex;gap:8px;margin-top:14px;">
           <button class="btn full" onclick="saveBox('${editId || ''}')">Запази</button>
           <button class="btn secondary" onclick="closeModal()">Отказ</button>
@@ -413,10 +739,13 @@
       if (!name) return alert('Въведи име на кашона.');
       const { items } = smartParseLines(document.getElementById('bItems').value);
       const obj = {
-        id: editId || 'b-' + Date.now(),
+        id: editId || 'box-' + Date.now(),
         name,
         room: document.getElementById('bRoom').value.trim(),
-        notes: document.getElementById('bNotes').value.trim(),
+        weight: Number(document.getElementById('bWeight').value) || 0,
+        size: document.getElementById('bSize').value,
+        fragile: document.getElementById('bFragile').checked,
+        notes: '',
         items
       };
       if (editId) {
@@ -428,75 +757,163 @@
       saveData(); closeModal(); renderBoxes();
     }
 
-    function deleteBox(id) {
-      if (!confirm('Да изтрия ли този кашон?')) return;
-      state.boxes = state.boxes.filter(x => x.id !== id);
-      saveData(); renderBoxes();
-    }
-    function removeItem(boxId, idx) {
+    function openQRModal(boxId) {
       const b = state.boxes.find(x => x.id === boxId);
       if (!b) return;
-      b.items.splice(idx, 1);
-      saveData(); renderBoxes();
+      const qrData = encodeURIComponent(`HOMEBOX:${b.id}:${b.name}`);
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${qrData}`;
+      const html = `
+        <div style="text-align:center;">
+          <h2 style="margin:0 0 6px;">${escapeHtml(b.name)}</h2>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">${escapeHtml(b.room)}${b.weight ? ' · ' + b.weight + ' кг' : ''}${b.fragile ? ' · ⚠️ ЧУПЛИВО' : ''}</div>
+          <div class="qr-box">
+            <img src="${qrUrl}" alt="QR" />
+            <div style="font-weight:800;font-size:14px;margin-top:6px;">${escapeHtml(b.name)}</div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:14px;">
+            <button class="btn full" onclick="printBoxLabel('${b.id}', '${qrUrl}')">🖨️ Принтирай етикет</button>
+            <button class="btn secondary" onclick="closeModal()">Затвори</button>
+          </div>
+        </div>
+      `;
+      openModal(html);
+    }
+
+    function printBoxLabel(boxId, qrUrl) {
+      const b = state.boxes.find(x => x.id === boxId);
+      if (!b) return;
+      const area = document.getElementById('printArea');
+      area.innerHTML = `
+        <div style="border:3px solid #000;border-radius:16px;padding:24px;text-align:center;max-width:420px;margin:0 auto;font-family:sans-serif;">
+          <h1 style="margin:0 0 6px;">${escapeHtml(b.name)}</h1>
+          <p style="margin:0 0 12px;font-size:16px;">${escapeHtml(b.room)} | Размер: ${escapeHtml(b.size || '-')}${b.weight ? ' | ' + b.weight + ' кг' : ''}</p>
+          ${b.fragile ? '<div style="background:#000;color:#fff;padding:6px 12px;font-weight:bold;display:inline-block;margin-bottom:12px;">⚠️ ЧУПЛИВО!</div>' : ''}
+          <div><img src="${qrUrl}" style="width:200px;height:200px;" /></div>
+          <div style="margin-top:12px;font-size:12px;text-align:left;">
+            <strong>Съдържание (${(b.items||[]).length} артикула):</strong><br/>
+            ${(b.items||[]).map((it,i)=>`${i+1}. ${escapeHtml(normalizeItemObj(it).name)}`).join('<br/>')}
+          </div>
+        </div>`;
+      window.print();
+    }
+
+    function exportSingleBoxText(boxId) {
+      const b = state.boxes.find(x => x.id === boxId);
+      if (!b) return;
+      const txt = `${b.name} (${b.room})\n` + (b.items||[]).map((it,i) => {
+        const o = normalizeItemObj(it);
+        return `${i+1}. [${o.done?'x':' '}] ${o.name}${o.qty>1?' x'+o.qty:''}`;
+      }).join('\n');
+      if (navigator.clipboard) navigator.clipboard.writeText(txt);
+      alert('Списъкът е копиран в клипборда!');
+    }
+
+    function searchByQR(val) {
+      const q = String(val || '').trim().toLowerCase();
+      const wrap = document.getElementById('qrScanResults');
+      if (!q) { wrap.innerHTML = ''; return; }
+      const found = state.boxes.filter(b => b.id.toLowerCase().includes(q) || b.name.toLowerCase().includes(q));
+      wrap.innerHTML = found.length
+        ? found.map(b => `<div class="card" style="padding:12px;cursor:pointer;" onclick="activeRoom='Всички';switchTab('boxes');">
+            <strong>${escapeHtml(b.name)}</strong> — ${escapeHtml(b.room)} (${(b.items||[]).length} артикула)
+          </div>`).join('')
+        : '<div class="empty">Няма съвпадащ кашон.</div>';
+    }
+
+    function startCameraHint() {
+      alert('Сканирай QR етикета с камерата на телефона или въведи името на кашона в полето по-горе.');
+    }
+
+    // Smart OCR/PDF parser
+    function smartParseLines(raw) {
+      let text = String(raw || '')
+        .replace(/КА\s+ШОН/gi, 'КАШОН')
+        .replace(/О\s+ПИС/gi, 'ОПИС')
+        .replace(/С\s*Ъ\s*Д\s*Ъ\s*Р\s*Ж\s*А\s*Н\s*И\s*Е\s*Т\s*О/gi, 'СЪДЪРЖАНИЕТО')
+        .replace(/Н\s*А\s*Л\s*И\s*Ч\s*Н\s*О/gi, 'НАЛИЧНО');
+
+      let detectedBox = '';
+      const boxMatch = text.match(/КАШОН\s*(?:№|#)?\s*(\d+)/i);
+      if (boxMatch) detectedBox = 'Кашон ' + boxMatch[1];
+
+      text = text
+        .replace(/^.*?НАЛИЧНО\s*/i, '')
+        .replace(/ОПИС\s+НА\s+СЪДЪРЖАНИЕТО.*?(?=\b1\s+)/i, '')
+        .replace(/ОПИС\s+НА\s+ИМУЩЕСТВО.*$/i, '')
+        .replace(/([А-Я])\s+([а-я]{2,})/g, '$1$2')
+        .trim();
+
+      const hasNumbered = /(?:^|\s)\d{1,3}\s+(?=[А-Яа-яA-Za-z0-9])/.test(text);
+      let rawChunks = hasNumbered
+        ? text.replace(/(?:^|[\s.;])(\d{1,3})\s+(?=[А-Яа-яA-Za-z0-9])/g, '\n@@$1@@ ').split('\n').map(s => s.trim()).filter(s => s.startsWith('@@'))
+        : text.split(/\r?\n|;/).map(s => s.trim()).filter(Boolean);
+
+      const items = [];
+      for (let c of rawChunks) {
+        c = c.replace(/^@@\d{1,3}@@\s*/, '').replace(/^\d{1,3}[.)\s-]+/, '').trim();
+        if (!c || c.length < 2) continue;
+        c = c.replace(/\(\s+/g, '(').replace(/\s+\)/g, ')');
+        let qty = 1;
+        const qMatch = c.match(/(?:[x×*]|бр\.?|pcs)\s*(\d+)$/i);
+        if (qMatch) { qty = Math.max(1, Number(qMatch[1]) || 1); c = c.replace(qMatch[0], '').trim(); }
+        items.push({ name: c, qty, done: false, tag: '' });
+      }
+      return { detectedBox, items };
+    }
+
+    function renderImportBoxSelect() {
+      document.getElementById('importTargetBox').innerHTML = state.boxes.map(b => `<option value="${b.id}">${escapeHtml(b.name)}</option>`).join('');
+    }
+
+    function refreshParsePreview() {
+      const raw = document.getElementById('importText').value;
+      const wrap = document.getElementById('parsedPreviewWrap');
+      if (!raw.trim()) { wrap.style.display = 'none'; return; }
+      const { detectedBox, items } = smartParseLines(raw);
+      const boxInput = document.getElementById('importNewBoxName');
+      if (detectedBox && !boxInput.value.trim()) boxInput.value = detectedBox;
+      if (!items.length) { wrap.style.display = 'none'; return; }
+      wrap.style.display = 'block';
+      wrap.innerHTML = `<div style="font-size:11px;color:var(--muted);margin-bottom:6px;">Разпознати артикули: <strong>${items.length}</strong></div>` +
+        items.map((it, i) => `<div class="inv-row"><span class="inv-num">${i+1}</span><span class="inv-name">${escapeHtml(it.name)}</span>${it.qty>1?`<span class="inv-qty">×${it.qty}</span>`:''}</div>`).join('');
     }
 
     async function handleImportFile(e) {
-      const file = e.target.files[0];
-      if (!file) return;
+      const file = e.target.files[0]; if (!file) return;
       const status = document.getElementById('importStatus');
       const imgPrev = document.getElementById('imgPreview');
       const ta = document.getElementById('importText');
       imgPrev.style.display = 'none';
 
       if (file.type.startsWith('text/') || /\.(txt|csv)$/i.test(file.name)) {
-        ta.value = (await file.text()).trim();
-        refreshParsePreview();
-        status.textContent = '✅ Текстът е зареден от файла.';
-        return;
+        ta.value = (await file.text()).trim(); refreshParsePreview();
+        status.textContent = '✅ Текстът е зареден.'; return;
       }
-
       if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) {
-        status.textContent = '⏳ Извличане на текст от PDF...';
+        status.textContent = '⏳ Извличане от PDF...';
         try {
-          if (!window.pdfjsLib) throw new Error('PDF.js не е зареден (провери интернет връзката).');
           window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-          const buf = await file.arrayBuffer();
-          const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+          const pdf = await window.pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
           let fullText = '';
           for (let i = 1; i <= pdf.numPages; i++) {
-            const page = await pdf.getPage(i);
-            const content = await page.getTextContent();
-            fullText += content.items.map(it => it.str).join(' ') + '\n';
+            const p = await pdf.getPage(i);
+            const c = await p.getTextContent();
+            fullText += c.items.map(it => it.str).join(' ') + '\n';
           }
-          ta.value = fullText.trim();
-          refreshParsePreview();
-          status.textContent = `✅ Извлечен текст от ${pdf.numPages} стр.`;
-        } catch (err) {
-          status.textContent = '⚠️ Не успях да прочета PDF локално: ' + (err.message || err);
-        }
+          ta.value = fullText.trim(); refreshParsePreview();
+          status.textContent = `✅ Извлечени ${pdf.numPages} стр.`;
+        } catch (err) { status.textContent = '⚠️ Грешка: ' + err.message; }
         return;
       }
-
       if (file.type.startsWith('image/')) {
         const url = URL.createObjectURL(file);
-        imgPrev.src = url;
-        imgPrev.style.display = 'block';
-        status.textContent = '⏳ Разпознаване на текст от снимка (OCR)...';
+        imgPrev.src = url; imgPrev.style.display = 'block';
+        status.textContent = '⏳ OCR разпознаване...';
         try {
-          if (!window.Tesseract) throw new Error('OCR модулът не е зареден (нужен е интернет първия път).');
-          const res = await window.Tesseract.recognize(url, 'bul+eng', {
-            logger: m => {
-              if (m.status === 'recognizing text') {
-                status.textContent = `⏳ Разпознаване: ${Math.round((m.progress || 0) * 100)}%`;
-              }
-            }
-          });
-          ta.value = (res.data && res.data.text ? res.data.text : '').trim();
-          refreshParsePreview();
-          status.textContent = '✅ Текстът от снимката е готов.';
-        } catch (err) {
-          status.textContent = '⚠️ OCR не успя (' + (err.message || err) + ').';
-        }
+          const res = await window.Tesseract.recognize(url, 'bul+eng');
+          ta.value = (res.data?.text || '').trim(); refreshParsePreview();
+          status.textContent = '✅ Готово.';
+        } catch (err) { status.textContent = '⚠️ OCR грешка: ' + err.message; }
       }
     }
 
@@ -510,55 +927,44 @@
     }
 
     function commitImportedItems() {
-      const raw = document.getElementById('importText').value;
-      const { detectedBox, items } = smartParseLines(raw);
+      const { detectedBox, items } = smartParseLines(document.getElementById('importText').value);
       if (!items.length) return alert('Няма редове за добавяне.');
-
       const newBoxName = document.getElementById('importNewBoxName').value.trim() || detectedBox;
       if (newBoxName) {
-        state.boxes.push({ id: 'b-' + Date.now(), name: newBoxName, room: 'Импорт', notes: 'Добавено от файл/текст', items });
+        state.boxes.unshift({ id: 'box-' + Date.now(), name: newBoxName, room: 'Импорт', fragile: false, weight: 0, size: 'M', notes: '', items });
       } else {
-        const targetId = document.getElementById('importTargetBox').value;
-        const box = state.boxes.find(b => b.id === targetId);
-        if (!box) return alert('Създай първо кашон или напиши име на нов.');
+        const box = state.boxes.find(b => b.id === document.getElementById('importTargetBox').value);
+        if (!box) return alert('Избери кашон.');
         box.items = (box.items || []).map(normalizeItemObj).concat(items);
       }
-      saveData();
-      clearImportForm();
-      switchTab('boxes');
+      saveData(); clearImportForm(); activeRoom = 'Всички'; switchTab('boxes');
     }
 
     function openAboutModal() {
-      openModal(`
-        <div style="text-align:center;padding:6px 0 10px;">
-          <img src="./icon.svg" style="width:64px;height:64px;border-radius:14px;margin-bottom:8px;" />
-          <h2 style="margin:0;">HomeBox VK v1.1</h2>
-          <div style="font-size:12px;color:var(--amber);margin-top:3px;">Венелин Колев (Venko) · V.K. Garage Labs</div>
-          <p style="font-size:13px;color:var(--muted);">Офлайн инвентар по кашони с интелигентен импорт от снимка, PDF и текст.</p>
-        </div>
+      openModal(`<div style="text-align:center;">
+        <img src="./icon.svg" style="width:64px;height:64px;border-radius:14px;margin-bottom:8px;" />
+        <h2 style="margin:0;">HomeBox VK v2.0</h2>
+        <p style="font-size:12px;color:var(--amber);">Built by Venko · Offline-first PWA</p>
+        <p style="font-size:13px;color:var(--muted);">Инвентар по кашони с филтри по стаи, прогрес бар, QR етикети и OCR импорт.</p>
         <button class="btn secondary full" onclick="closeModal()">Затвори</button>
-      `);
+      </div>`);
     }
 
     function exportJSON() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'homebox-vk-backup-' + todayISO() + '.json';
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+      a.download = 'homebox-vk-v2-backup-' + todayISO() + '.json';
       a.click();
     }
     function exportCSV() {
-      let csv = 'Кашон,Стая,Брой,Предмет,Отметнат\n';
-      state.boxes.forEach(b => {
-        (b.items || ['']).forEach(it => {
-          const o = normalizeItemObj(it);
-          csv += `"${(b.name||'').replace(/"/g,'""')}","${(b.room||'').replace(/"/g,'""')}","${o.qty}","${(o.name||'').replace(/"/g,'""')}","${o.done?'Да':'Не'}"\n`;
-        });
-      });
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      let csv = 'Кашон,Стая,Брой,Предмет,Етикет,Отметнат\n';
+      state.boxes.forEach(b => (b.items||[]).forEach(it => {
+        const o = normalizeItemObj(it);
+        csv += `"${(b.name||'').replace(/"/g,'""')}","${(b.room||'').replace(/"/g,'""')}","${o.qty}","${(o.name||'').replace(/"/g,'""')}","${(o.tag||'').replace(/"/g,'""')}","${o.done?'Да':'Не'}"\n`;
+      }));
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'homebox-vk-' + todayISO() + '.csv';
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'homebox-vk-v2-' + todayISO() + '.csv';
       a.click();
     }
     function importJSON(e) {
@@ -568,14 +974,14 @@
         try {
           const d = JSON.parse(r.result);
           if (!Array.isArray(d.boxes)) throw 0;
-          state = d; saveData(); renderBoxes(); alert('Бекъпът е импортиран.');
+          state = d; saveData(); renderBoxes(); alert('Бекъпът е зареден.');
         } catch { alert('Невалиден JSON файл.'); }
       };
       r.readAsText(f);
     }
     function resetData() {
-      if (!confirm('Това ще изтрие всички кашони. Сигурен ли си?')) return;
-      state = defaultData(); saveData(); renderBoxes();
+      if (!confirm('Да върна ли примерните данни?')) return;
+      state = defaultData(); saveData(); activeRoom = 'Всички'; renderBoxes();
     }
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
@@ -586,13 +992,8 @@
       document.getElementById('installBanner').style.display = 'flex';
     });
     async function triggerInstall() {
-      if (deferredPrompt) {
-        deferredPrompt.prompt(); await deferredPrompt.userChoice;
-        deferredPrompt = null;
-        document.getElementById('installBanner').style.display = 'none';
-      } else {
-        alert('На Android/Chrome: меню ⋮ → „Добави към началния екран“ / „Инсталиране“.');
-      }
+      if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; document.getElementById('installBanner').style.display = 'none'; }
+      else alert('На Android/Chrome: меню ⋮ → „Добави към началния екран“.');
     }
     document.getElementById('bannerInstallBtn').onclick = triggerInstall;
     document.getElementById('settingsInstallBtn').onclick = triggerInstall;

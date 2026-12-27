@@ -1,10 +1,8 @@
-const CACHE_NAME = 'homebox-vk-v5';
+const CACHE_NAME = 'homebox-vk-v6';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon-192.png',
-  './icon-512.png',
   './icon.svg'
 ];
 self.addEventListener('install', (e) => {
