@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#072119"/>
+      <stop offset="100%" stop-color="#030d0a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="boxGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c3125"/>
+      <stop offset="100%" stop-color="#051711"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="12" y="12" width="488" height="488" rx="100" fill="none" stroke="rgba(16,185,129,0.24)" stroke-width="4"/>
+
+  <path d="M256 54 L424 128 L424 316 C424 374 348 430 256 462 C164 430 88 374 88 316 L88 128 Z"
+        fill="url(#boxGrad)" stroke="url(#accent)" stroke-width="18" stroke-linejoin="round"/>
+  <path d="M256 78 L402 142 L402 310 C402 358 336 406 256 436 C176 406 110 358 110 310 L110 142 Z"
+        fill="none" stroke="rgba(110,231,183,0.28)" stroke-width="3" stroke-linejoin="round"/>
+
+  <polygon points="256,108 316,136 256,164 196,136" fill="none" stroke="url(#accent)" stroke-width="9" stroke-linejoin="round"/>
+  <polyline points="196,136 196,174 256,202 316,174 316,136" fill="none" stroke="url(#accent)" stroke-width="9" stroke-linejoin="round"/>
+  <line x1="256" y1="164" x2="256" y2="202" stroke="url(#accent)" stroke-width="9"/>
+
+  <g fill="url(#accent)">
+    <polygon points="154,224 192,224 226,318 260,224 282,224 240,340 206,340"/>
+    <polygon points="280,224 312,224 312,340 280,340"/>
+    <polygon points="310,276 356,224 388,224 336,280 390,340 356,340 310,290"/>
+  </g>
+
+  <rect x="156" y="356" width="200" height="5" rx="2.5" fill="url(#accent)" opacity="0.85"/>
+  <text x="256" y="396" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="38" letter-spacing="3.5" fill="#a7f3d0">HOMEBOX</text>
+</svg>

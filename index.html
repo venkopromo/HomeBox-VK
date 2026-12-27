@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="HomeBox VK" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23072119%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23030d0a%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22accent%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236ee7b7%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%2310b981%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23047857%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22boxGrad%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230c3125%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23051711%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22url%28%23bg%29%22/%3E%0A%20%20%3Crect%20x%3D%2212%22%20y%3D%2212%22%20width%3D%22488%22%20height%3D%22488%22%20rx%3D%22100%22%20fill%3D%22none%22%20stroke%3D%22rgba%2816%2C185%2C129%2C0.24%29%22%20stroke-width%3D%224%22/%3E%0A%0A%20%20%3Cpath%20d%3D%22M256%2054%20L424%20128%20L424%20316%20C424%20374%20348%20430%20256%20462%20C164%20430%2088%20374%2088%20316%20L88%20128%20Z%22%0A%20%20%20%20%20%20%20%20fill%3D%22url%28%23boxGrad%29%22%20stroke%3D%22url%28%23accent%29%22%20stroke-width%3D%2218%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M256%2078%20L402%20142%20L402%20310%20C402%20358%20336%20406%20256%20436%20C176%20406%20110%20358%20110%20310%20L110%20142%20Z%22%0A%20%20%20%20%20%20%20%20fill%3D%22none%22%20stroke%3D%22rgba%28110%2C231%2C183%2C0.28%29%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22/%3E%0A%0A%20%20%3Cpolygon%20points%3D%22256%2C108%20316%2C136%20256%2C164%20196%2C136%22%20fill%3D%22none%22%20stroke%3D%22url%28%23accent%29%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%3Cpolyline%20points%3D%22196%2C136%20196%2C174%20256%2C202%20316%2C174%20316%2C136%22%20fill%3D%22none%22%20stroke%3D%22url%28%23accent%29%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%3Cline%20x1%3D%22256%22%20y1%3D%22164%22%20x2%3D%22256%22%20y2%3D%22202%22%20stroke%3D%22url%28%23accent%29%22%20stroke-width%3D%229%22/%3E%0A%0A%20%20%3Cg%20fill%3D%22url%28%23accent%29%22%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22154%2C224%20192%2C224%20226%2C318%20260%2C224%20282%2C224%20240%2C340%20206%2C340%22/%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22280%2C224%20312%2C224%20312%2C340%20280%2C340%22/%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22310%2C276%20356%2C224%20388%2C224%20336%2C280%20390%2C340%20356%2C340%20310%2C290%22/%3E%0A%20%20%3C/g%3E%0A%0A%20%20%3Crect%20x%3D%22156%22%20y%3D%22356%22%20width%3D%22200%22%20height%3D%225%22%20rx%3D%222.5%22%20fill%3D%22url%28%23accent%29%22%20opacity%3D%220.85%22/%3E%0A%20%20%3Ctext%20x%3D%22256%22%20y%3D%22396%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2238%22%20letter-spacing%3D%223.5%22%20fill%3D%22%23a7f3d0%22%3EHOMEBOX%3C/text%3E%0A%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23072119%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23030d0a%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22accent%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236ee7b7%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%2310b981%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23047857%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22boxGrad%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230c3125%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23051711%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22url%28%23bg%29%22/%3E%0A%20%20%3Crect%20x%3D%2212%22%20y%3D%2212%22%20width%3D%22488%22%20height%3D%22488%22%20rx%3D%22100%22%20fill%3D%22none%22%20stroke%3D%22rgba%2816%2C185%2C129%2C0.24%29%22%20stroke-width%3D%224%22/%3E%0A%0A%20%20%3Cpath%20d%3D%22M256%2054%20L424%20128%20L424%20316%20C424%20374%20348%20430%20256%20462%20C164%20430%2088%20374%2088%20316%20L88%20128%20Z%22%0A%20%20%20%20%20%20%20%20fill%3D%22url%28%23boxGrad%29%22%20stroke%3D%22url%28%23accent%29%22%20stroke-width%3D%2218%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M256%2078%20L402%20142%20L402%20310%20C402%20358%20336%20406%20256%20436%20C176%20406%20110%20358%20110%20310%20L110%20142%20Z%22%0A%20%20%20%20%20%20%20%20fill%3D%22none%22%20stroke%3D%22rgba%28110%2C231%2C183%2C0.28%29%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22/%3E%0A%0A%20%20%3Cpolygon%20points%3D%22256%2C108%20316%2C136%20256%2C164%20196%2C136%22%20fill%3D%22none%22%20stroke%3D%22url%28%23accent%29%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%3Cpolyline%20points%3D%22196%2C136%20196%2C174%20256%2C202%20316%2C174%20316%2C136%22%20fill%3D%22none%22%20stroke%3D%22url%28%23accent%29%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%3Cline%20x1%3D%22256%22%20y1%3D%22164%22%20x2%3D%22256%22%20y2%3D%22202%22%20stroke%3D%22url%28%23accent%29%22%20stroke-width%3D%229%22/%3E%0A%0A%20%20%3Cg%20fill%3D%22url%28%23accent%29%22%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22154%2C224%20192%2C224%20226%2C318%20260%2C224%20282%2C224%20240%2C340%20206%2C340%22/%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22280%2C224%20312%2C224%20312%2C340%20280%2C340%22/%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22310%2C276%20356%2C224%20388%2C224%20336%2C280%20390%2C340%20356%2C340%20310%2C290%22/%3E%0A%20%20%3C/g%3E%0A%0A%20%20%3Crect%20x%3D%22156%22%20y%3D%22356%22%20width%3D%22200%22%20height%3D%225%22%20rx%3D%222.5%22%20fill%3D%22url%28%23accent%29%22%20opacity%3D%220.85%22/%3E%0A%20%20%3Ctext%20x%3D%22256%22%20y%3D%22396%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2238%22%20letter-spacing%3D%223.5%22%20fill%3D%22%23a7f3d0%22%3EHOMEBOX%3C/text%3E%0A%3C/svg%3E" />
+  <title>HomeBox VK — Инвентар и кашони</title>
+  <style>
+    :root {
+      --bg: #0b0f17; --card: #131a26; --card-2: #192233; --border: #253147;
+      --text: #f3f4f6; --muted: #9ca3af; --amber: #f59e0b; --amber-soft: rgba(245,158,11,0.14);
+      --green: #10b981; --red: #ef4444; --radius: 16px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 86px; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(11,15,23,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0; }
+    .brand h1 { margin: 0; font-size: 17px; }
+    .brand small { display: block; font-size: 10px; color: var(--muted); }
+    main { max-width: 700px; margin: 0 auto; padding: 14px; }
+    .tab { display: none; } .tab.active { display: block; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px; margin-bottom: 12px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .stat .label { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .stat .val { font-size: 19px; font-weight: 700; color: var(--amber); }
+    h2 { margin: 0 0 10px; font-size: 16px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .btn { background: var(--amber); color: #0b0f17; border: none; border-radius: 12px; padding: 10px 14px; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .btn.secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .btn.danger { background: rgba(239,68,68,0.16); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
+    .btn.sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
+    .btn.full { width: 100%; }
+    .item { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 8px; }
+    .item-title { font-weight: 700; font-size: 14px; }
+    .item-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--amber-soft); color: var(--amber); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip { background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: 4px 9px; font-size: 12px; }
+    .search-box { width: 100%; background: var(--card-2); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; font-size: 14px; margin-bottom: 12px; }
+    nav.bottom { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: rgba(15,21,32,0.97); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px 12px; }
+    nav.bottom button { background: none; border: none; color: var(--muted); font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px 8px; border-radius: 10px; }
+    nav.bottom button.active { color: var(--amber); font-weight: 700; }
+    nav.bottom .ico { font-size: 19px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+    input, select, textarea { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 14px; font-family: inherit; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 50; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-bg.open { display: flex; }
+    .modal { background: var(--card); border: 1px solid var(--border); border-radius: 18px; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; padding: 18px; }
+    .credit-row { width: 100%; background: none; border: none; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; padding: 14px 4px 2px; margin-top: 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .credit-row:hover { color: var(--amber); }
+    .empty { text-align: center; color: var(--muted); padding: 20px 10px; font-size: 13px; }
+    .preview-thumb { width: 100%; max-height: 180px; object-fit: contain; border-radius: 10px; border: 1px solid var(--border); background: #000; margin-top: 8px; }
+    .status-note { font-size: 12px; color: var(--amber); margin-top: 8px; min-height: 18px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23072119%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23030d0a%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22accent%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236ee7b7%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%2310b981%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23047857%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22boxGrad%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230c3125%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23051711%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22url%28%23bg%29%22/%3E%0A%20%20%3Crect%20x%3D%2212%22%20y%3D%2212%22%20width%3D%22488%22%20height%3D%22488%22%20rx%3D%22100%22%20fill%3D%22none%22%20stroke%3D%22rgba%2816%2C185%2C129%2C0.24%29%22%20stroke-width%3D%224%22/%3E%0A%0A%20%20%3Cpath%20d%3D%22M256%2054%20L424%20128%20L424%20316%20C424%20374%20348%20430%20256%20462%20C164%20430%2088%20374%2088%20316%20L88%20128%20Z%22%0A%20%20%20%20%20%20%20%20fill%3D%22url%28%23boxGrad%29%22%20stroke%3D%22url%28%23accent%29%22%20stroke-width%3D%2218%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M256%2078%20L402%20142%20L402%20310%20C402%20358%20336%20406%20256%20436%20C176%20406%20110%20358%20110%20310%20L110%20142%20Z%22%0A%20%20%20%20%20%20%20%20fill%3D%22none%22%20stroke%3D%22rgba%28110%2C231%2C183%2C0.28%29%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22/%3E%0A%0A%20%20%3Cpolygon%20points%3D%22256%2C108%20316%2C136%20256%2C164%20196%2C136%22%20fill%3D%22none%22%20stroke%3D%22url%28%23accent%29%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%3Cpolyline%20points%3D%22196%2C136%20196%2C174%20256%2C202%20316%2C174%20316%2C136%22%20fill%3D%22none%22%20stroke%3D%22url%28%23accent%29%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%3Cline%20x1%3D%22256%22%20y1%3D%22164%22%20x2%3D%22256%22%20y2%3D%22202%22%20stroke%3D%22url%28%23accent%29%22%20stroke-width%3D%229%22/%3E%0A%0A%20%20%3Cg%20fill%3D%22url%28%23accent%29%22%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22154%2C224%20192%2C224%20226%2C318%20260%2C224%20282%2C224%20240%2C340%20206%2C340%22/%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22280%2C224%20312%2C224%20312%2C340%20280%2C340%22/%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22310%2C276%20356%2C224%20388%2C224%20336%2C280%20390%2C340%20356%2C340%20310%2C290%22/%3E%0A%20%20%3C/g%3E%0A%0A%20%20%3Crect%20x%3D%22156%22%20y%3D%22356%22%20width%3D%22200%22%20height%3D%225%22%20rx%3D%222.5%22%20fill%3D%22url%28%23accent%29%22%20opacity%3D%220.85%22/%3E%0A%20%20%3Ctext%20x%3D%22256%22%20y%3D%22396%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2238%22%20letter-spacing%3D%223.5%22%20fill%3D%22%23a7f3d0%22%3EHOMEBOX%3C/text%3E%0A%3C/svg%3E" alt="HomeBox VK" />
+      <div>
+        <h1>HomeBox VK</h1>
+        <small>Инвентар по кашони &amp; импорт</small>
+      </div>
+    </div>
+    <button class="btn sm" onclick="openBoxModal()">+ Кашон</button>
+  </header>
+
+  <main>
+    <div id="installBanner" style="display:none;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.4);border-radius:14px;padding:12px;margin-bottom:12px;align-items:center;justify-content:space-between;gap:10px;">
+      <div>
+        <strong style="font-size:13px;">Инсталирай HomeBox VK</strong>
+        <div style="font-size:11px;color:#9ca3af;">Икона на началния екран и офлайн работа</div>
+      </div>
+      <button class="btn sm" id="bannerInstallBtn">Инсталирай</button>
+    </div>
+
+    <!-- BOXES / SEARCH -->
+    <section id="tab-boxes" class="tab active">
+      <input id="searchInput" class="search-box" placeholder="🔍 Търси предмет, кашон или стая..." oninput="renderBoxes()" />
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="stat"><div class="label">Кашони / кутии</div><div class="val" id="statBoxes">0</div></div>
+        <div class="stat"><div class="label">Общо предмети</div><div class="val" id="statItems">0</div></div>
+      </div>
+      <div id="boxesList"></div>
+    </section>
+
+    <!-- IMPORT FROM TEXT / PDF / PHOTO -->
+    <section id="tab-import" class="tab">
+      <div class="card">
+        <h2>📥 Импорт от снимка, PDF или текст</h2>
+        <p class="item-meta" style="margin-top:0;">
+          Качи файл (текстов <strong>.pdf</strong>, <strong>.txt/.csv</strong> или <strong>снимка</strong> на списък) или постави текста директно. Приложението го разпределя по редове и го добавя в избран кашон.
+        </p>
+
+        <label>1. Избери файл (снимка, PDF или TXT)</label>
+        <input id="importSourceFile" type="file" accept="image/*,.pdf,.txt,.csv" onchange="handleImportFile(event)" />
+        <img id="imgPreview" class="preview-thumb" style="display:none;" alt="Преглед на снимка" />
+        <div id="importStatus" class="status-note"></div>
+
+        <label>2. Разпознат или поставен текст (по 1 предмет на ред)</label>
+        <textarea id="importText" rows="7" placeholder="Например:&#10;Зимни якета x2&#10;Кабели HDMI и зарядни&#10;Инструменти отвертки&#10;Филтри за кафе"></textarea>
+
+        <div class="grid-2" style="margin-top:10px;">
+          <div>
+            <label style="margin-top:0;">Целеви кашон</label>
+            <select id="importTargetBox"></select>
+          </div>
+          <div>
+            <label style="margin-top:0;">Или нов кашон (име)</label>
+            <input id="importNewBoxName" placeholder="напр. Кашон #4 Кухня" />
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:14px;">
+          <button class="btn full" onclick="commitImportedItems()">Добави в инвентара</button>
+          <button class="btn secondary" onclick="clearImportForm()">Изчисти</button>
+        </div>
+
+        <div class="item" style="margin-top:14px;">
+          <div class="item-title" style="font-size:12px;">💡 Как работят PDF и снимките офлайн</div>
+          <div class="item-meta">
+            • <strong>PDF с текст:</strong> чете текста локално през PDF.js (има нужда от интернет само първия път, ако не е кеширан).<br/>
+            • <strong>Снимка (OCR):</strong> чете текст през Tesseract.js в браузъра (при наличен интернет за езиковия модел). Ако си офлайн, можеш да запазиш снимката към кашона и да копираш текста с Google Lens.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="tab-settings" class="tab">
+      <div class="card">
+        <h2>Приложение и данни</h2>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button class="btn full" id="settingsInstallBtn">Инсталирай приложението</button>
+          <button class="btn secondary full" onclick="exportJSON()">Експорт на JSON бекъп</button>
+          <button class="btn secondary full" onclick="exportCSV()">Експорт на CSV списък</button>
+          <button class="btn secondary full" onclick="document.getElementById('backupFile').click()">Импорт на JSON бекъп</button>
+          <input type="file" id="backupFile" accept=".json" style="display:none;" onchange="importJSON(event)" />
+          <button class="btn danger full" onclick="resetData()">Изчисти всички данни</button>
+        </div>
+
+        <button class="credit-row" onclick="openAboutModal()" aria-label="За автора и приложението">
+          <span>Built by Venko · Offline-first PWA</span>
+          <span>v1.0 ▸</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom">
+    <button class="active" data-tab="boxes" onclick="switchTab('boxes')"><span class="ico">📦</span>Кашони</button>
+    <button data-tab="import" onclick="switchTab('import')"><span class="ico">📷</span>Импорт</button>
+    <button data-tab="settings" onclick="switchTab('settings')"><span class="ico">⚙️</span>Настройки</button>
+  </nav>
+
+  <div id="modalBg" class="modal-bg" onclick="if(event.target===this) closeModal()">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <!-- Optional CDN helpers for PDF text extraction & Image OCR (graceful fallback if offline) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+
+  <script>
+    const STORAGE_KEY = 'homebox_vk_data_v1';
+    const ICON_SRC = "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23072119%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23030d0a%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22accent%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236ee7b7%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%2310b981%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23047857%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22boxGrad%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230c3125%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23051711%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22url%28%23bg%29%22/%3E%0A%20%20%3Crect%20x%3D%2212%22%20y%3D%2212%22%20width%3D%22488%22%20height%3D%22488%22%20rx%3D%22100%22%20fill%3D%22none%22%20stroke%3D%22rgba%2816%2C185%2C129%2C0.24%29%22%20stroke-width%3D%224%22/%3E%0A%0A%20%20%3Cpath%20d%3D%22M256%2054%20L424%20128%20L424%20316%20C424%20374%20348%20430%20256%20462%20C164%20430%2088%20374%2088%20316%20L88%20128%20Z%22%0A%20%20%20%20%20%20%20%20fill%3D%22url%28%23boxGrad%29%22%20stroke%3D%22url%28%23accent%29%22%20stroke-width%3D%2218%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M256%2078%20L402%20142%20L402%20310%20C402%20358%20336%20406%20256%20436%20C176%20406%20110%20358%20110%20310%20L110%20142%20Z%22%0A%20%20%20%20%20%20%20%20fill%3D%22none%22%20stroke%3D%22rgba%28110%2C231%2C183%2C0.28%29%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22/%3E%0A%0A%20%20%3Cpolygon%20points%3D%22256%2C108%20316%2C136%20256%2C164%20196%2C136%22%20fill%3D%22none%22%20stroke%3D%22url%28%23accent%29%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%3Cpolyline%20points%3D%22196%2C136%20196%2C174%20256%2C202%20316%2C174%20316%2C136%22%20fill%3D%22none%22%20stroke%3D%22url%28%23accent%29%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%3Cline%20x1%3D%22256%22%20y1%3D%22164%22%20x2%3D%22256%22%20y2%3D%22202%22%20stroke%3D%22url%28%23accent%29%22%20stroke-width%3D%229%22/%3E%0A%0A%20%20%3Cg%20fill%3D%22url%28%23accent%29%22%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22154%2C224%20192%2C224%20226%2C318%20260%2C224%20282%2C224%20240%2C340%20206%2C340%22/%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22280%2C224%20312%2C224%20312%2C340%20280%2C340%22/%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22310%2C276%20356%2C224%20388%2C224%20336%2C280%20390%2C340%20356%2C340%20310%2C290%22/%3E%0A%20%20%3C/g%3E%0A%0A%20%20%3Crect%20x%3D%22156%22%20y%3D%22356%22%20width%3D%22200%22%20height%3D%225%22%20rx%3D%222.5%22%20fill%3D%22url%28%23accent%29%22%20opacity%3D%220.85%22/%3E%0A%20%20%3Ctext%20x%3D%22256%22%20y%3D%22396%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2238%22%20letter-spacing%3D%223.5%22%20fill%3D%22%23a7f3d0%22%3EHOMEBOX%3C/text%3E%0A%3C/svg%3E";
+
+    function todayISO() { return new Date().toISOString().slice(0, 10); }
+    function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+    function defaultData() {
+      return {
+        boxes: [
+          { id: 'b-1', name: 'Кашон #1', room: 'Спалня', notes: 'Зимни дрехи и одеяла', items: ['Зимни якета', 'Вълнени пуловери', 'Одеяло'] },
+          { id: 'b-2', name: 'Кашон #2', room: 'Кухня', notes: 'Прибори и съдове', items: ['Чаши за кафе', 'Тиган', 'Кухненска везна'] }
+        ]
+      };
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultData();
+        const p = JSON.parse(raw);
+        return (p && Array.isArray(p.boxes)) ? p : defaultData();
+      } catch { return defaultData(); }
+    }
+    function saveData() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    let state = loadData();
+    let deferredPrompt = null;
+
+    function switchTab(name) {
+      document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      document.querySelectorAll('nav.bottom button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      if (name === 'import') renderImportBoxSelect();
+      renderBoxes();
+    }
+
+    function renderStats() {
+      const totalItems = state.boxes.reduce((a, b) => a + (b.items ? b.items.length : 0), 0);
+      document.getElementById('statBoxes').textContent = state.boxes.length;
+      document.getElementById('statItems').textContent = totalItems;
+    }
+
+    function renderImportBoxSelect() {
+      const sel = document.getElementById('importTargetBox');
+      sel.innerHTML = state.boxes.map(b => `<option value="${b.id}">${escapeHtml(b.name)} (${escapeHtml(b.room || 'Без стая')})</option>`).join('');
+    }
+
+    function renderBoxes() {
+      renderStats();
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const filtered = state.boxes.filter(b => {
+        if (!q) return true;
+        return (b.name || '').toLowerCase().includes(q)
+          || (b.room || '').toLowerCase().includes(q)
+          || (b.notes || '').toLowerCase().includes(q)
+          || (b.items || []).some(it => it.toLowerCase().includes(q));
+      });
+
+      document.getElementById('boxesList').innerHTML = filtered.length
+        ? filtered.map(b => `
+          <div class="card" style="padding:13px;">
+            <div class="row">
+              <div>
+                <div class="item-title">${escapeHtml(b.name)}</div>
+                <div class="item-meta">📍 ${escapeHtml(b.room || 'Непосочена стая')}${b.notes ? ' · ' + escapeHtml(b.notes) : ''}</div>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <span class="badge">${(b.items || []).length} бр.</span>
+                <button class="btn sm secondary" onclick="openBoxModal('${b.id}')">✎</button>
+                <button class="btn sm danger" onclick="deleteBox('${b.id}')">✕</button>
+              </div>
+            </div>
+            <div class="chips">
+              ${(b.items || []).map((it, idx) => `<span class="chip">${escapeHtml(it)} <span style="color:#fca5a5;cursor:pointer;margin-left:4px;" onclick="removeItem('${b.id}',${idx})">×</span></span>`).join('')}
+            </div>
+          </div>
+        `).join('')
+        : '<div class="empty">Няма намерени кашони или предмети.</div>';
+    }
+
+    function openModal(html) { document.getElementById('modalContent').innerHTML = html; document.getElementById('modalBg').classList.add('open'); }
+    function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
+
+    function openBoxModal(editId) {
+      const b = editId ? state.boxes.find(x => x.id === editId) : { name: '', room: '', notes: '', items: [] };
+      openModal(`
+        <h2>${editId ? 'Редакция на кашон' : 'Нов кашон'}</h2>
+        <label>Име / номер на кашона</label><input id="bName" value="${escapeHtml(b.name)}" placeholder="напр. Кашон #3" />
+        <label>Стая / място</label><input id="bRoom" value="${escapeHtml(b.room)}" placeholder="напр. Гараж, Кухня, Спалня" />
+        <label>Бележки</label><input id="bNotes" value="${escapeHtml(b.notes)}" placeholder="Чупливо, сезонно..." />
+        <label>Предмети (по 1 на ред)</label><textarea id="bItems" rows="5">${escapeHtml((b.items || []).join('\n'))}</textarea>
+        <div style="display:flex;gap:8px;margin-top:14px;">
+          <button class="btn full" onclick="saveBox('${editId || ''}')">Запази</button>
+          <button class="btn secondary" onclick="closeModal()">Отказ</button>
+        </div>
+      `);
+    }
+
+    function saveBox(editId) {
+      const name = document.getElementById('bName').value.trim();
+      if (!name) return alert('Въведи име на кашона.');
+      const items = document.getElementById('bItems').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const obj = {
+        id: editId || 'b-' + Date.now(),
+        name,
+        room: document.getElementById('bRoom').value.trim(),
+        notes: document.getElementById('bNotes').value.trim(),
+        items
+      };
+      if (editId) {
+        const i = state.boxes.findIndex(x => x.id === editId);
+        state.boxes[i] = obj;
+      } else {
+        state.boxes.push(obj);
+      }
+      saveData(); closeModal(); renderBoxes();
+    }
+
+    function deleteBox(id) {
+      if (!confirm('Да изтрия ли този кашон?')) return;
+      state.boxes = state.boxes.filter(x => x.id !== id);
+      saveData(); renderBoxes();
+    }
+    function removeItem(boxId, idx) {
+      const b = state.boxes.find(x => x.id === boxId);
+      if (!b) return;
+      b.items.splice(idx, 1);
+      saveData(); renderBoxes();
+    }
+
+    async function handleImportFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const status = document.getElementById('importStatus');
+      const imgPrev = document.getElementById('imgPreview');
+      const ta = document.getElementById('importText');
+      imgPrev.style.display = 'none';
+
+      // Plain text / CSV
+      if (file.type.startsWith('text/') || /\.(txt|csv)$/i.test(file.name)) {
+        const txt = await file.text();
+        ta.value = txt.trim();
+        status.textContent = '✅ Текстът е зареден от файла.';
+        return;
+      }
+
+      // PDF text extraction via PDF.js
+      if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) {
+        status.textContent = '⏳ Извличане на текст от PDF...';
+        try {
+          if (!window.pdfjsLib) throw new Error('PDF.js не е зареден (провери интернет връзката).');
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          const buf = await file.arrayBuffer();
+          const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+          let fullText = '';
+          for (let i = 1; i <= pdf.numPages; i++) {
+            const page = await pdf.getPage(i);
+            const content = await page.getTextContent();
+            fullText += content.items.map(it => it.str).join(' ') + '\n';
+          }
+          ta.value = fullText.trim();
+          status.textContent = `✅ Извлечен текст от ${pdf.numPages} стр.`;
+        } catch (err) {
+          status.textContent = '⚠️ Не успях да прочета PDF локално: ' + (err.message || err);
+        }
+        return;
+      }
+
+      // Image OCR via Tesseract.js
+      if (file.type.startsWith('image/')) {
+        const url = URL.createObjectURL(file);
+        imgPrev.src = url;
+        imgPrev.style.display = 'block';
+        status.textContent = '⏳ Разпознаване на текст от снимка (OCR)...';
+        try {
+          if (!window.Tesseract) throw new Error('OCR модулът не е зареден (нужен е интернет първия път).');
+          const res = await window.Tesseract.recognize(url, 'bul+eng', {
+            logger: m => {
+              if (m.status === 'recognizing text') {
+                status.textContent = `⏳ Разпознаване: ${Math.round((m.progress || 0) * 100)}%`;
+              }
+            }
+          });
+          ta.value = (res.data && res.data.text ? res.data.text : '').trim();
+          status.textContent = '✅ Текстът от снимката е готов. Провери го и натисни „Добави в инвентара“.';
+        } catch (err) {
+          status.textContent = '⚠️ OCR не успя (' + (err.message || err) + '). Можеш да копираш текста с Google Lens и да го поставиш тук.';
+        }
+      }
+    }
+
+    function clearImportForm() {
+      document.getElementById('importSourceFile').value = '';
+      document.getElementById('importText').value = '';
+      document.getElementById('importNewBoxName').value = '';
+      document.getElementById('importStatus').textContent = '';
+      document.getElementById('imgPreview').style.display = 'none';
+    }
+
+    function commitImportedItems() {
+      const raw = document.getElementById('importText').value;
+      const lines = raw.split(/\r?\n|;/).map(s => s.replace(/^[-*•\d.)\s]+/, '').trim()).filter(Boolean);
+      if (!lines.length) return alert('Няма редове за добавяне.');
+
+      const newBoxName = document.getElementById('importNewBoxName').value.trim();
+      if (newBoxName) {
+        state.boxes.push({ id: 'b-' + Date.now(), name: newBoxName, room: 'Импорт', notes: 'Добавено от файл/текст', items: lines });
+      } else {
+        const targetId = document.getElementById('importTargetBox').value;
+        const box = state.boxes.find(b => b.id === targetId);
+        if (!box) return alert('Създай първо кашон или напиши име на нов.');
+        box.items = (box.items || []).concat(lines);
+      }
+      saveData();
+      clearImportForm();
+      switchTab('boxes');
+      alert(`Добавени са ${lines.length} предмета.`);
+    }
+
+    function openAboutModal() {
+      openModal(`
+        <div style="text-align:center;padding:6px 0 10px;">
+          <img src="${ICON_SRC}" style="width:64px;height:64px;border-radius:14px;margin-bottom:8px;" />
+          <h2 style="margin:0;">HomeBox VK v1.0</h2>
+          <div style="font-size:12px;color:var(--amber);margin-top:3px;">Венелин Колев (Venko) · V.K. Garage Labs</div>
+          <p style="font-size:13px;color:var(--muted);">Офлайн инвентар по кашони с импорт от снимка, PDF и текст.</p>
+        </div>
+        <button class="btn secondary full" onclick="closeModal()">Затвори</button>
+      `);
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'homebox-vk-backup-' + todayISO() + '.json';
+      a.click();
+    }
+    function exportCSV() {
+      let csv = 'Кашон,Стая,Бележки,Предмет\n';
+      state.boxes.forEach(b => {
+        (b.items || ['']).forEach(it => {
+          csv += `"${(b.name||'').replace(/"/g,'""')}","${(b.room||'').replace(/"/g,'""')}","${(b.notes||'').replace(/"/g,'""')}","${(it||'').replace(/"/g,'""')}"\n`;
+        });
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'homebox-vk-' + todayISO() + '.csv';
+      a.click();
+    }
+    function importJSON(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const d = JSON.parse(r.result);
+          if (!Array.isArray(d.boxes)) throw 0;
+          state = d; saveData(); renderBoxes(); alert('Бекъпът е импортиран.');
+        } catch { alert('Невалиден JSON файл.'); }
+      };
+      r.readAsText(f);
+    }
+    function resetData() {
+      if (!confirm('Това ще изтрие всички кашони. Сигурен ли си?')) return;
+      state = defaultData(); saveData(); renderBoxes();
+    }
+
+    // PWA Install & Service Worker
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault(); deferredPrompt = e;
+      document.getElementById('installBanner').style.display = 'flex';
+    });
+    async function triggerInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt(); await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        document.getElementById('installBanner').style.display = 'none';
+      } else {
+        alert('На Android/Chrome: меню ⋮ → „Добави към началния екран“ / „Инсталиране“. На iPhone/Safari: „Сподели“ → „Добави към началния екран“.');
+      }
+    }
+    document.getElementById('bannerInstallBtn').onclick = triggerInstall;
+    document.getElementById('settingsInstallBtn').onclick = triggerInstall;
+
+    renderBoxes();
+  </script>
+</body>
+</html>
